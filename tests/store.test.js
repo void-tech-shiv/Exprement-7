@@ -1,0 +1,4 @@
+const {test}=require("node:test");const assert=require("node:assert/strict");const {books,createStore}=require("../script.js");const s=createStore(books);
+test("original catalogue and filters",()=>{assert.equal(books.length,6);assert.equal(s.filter("orwell")[0].id,2);assert.equal(s.filter("","Fantasy").length,1);assert.equal(s.filter("","All","low")[0].id,3);assert.equal(s.filter("","All","high")[0].id,5);});
+test("cart totals and removal",()=>{let c=s.change([],1,2);assert.deepEqual(s.totals(c),{count:2,subtotal:2598});assert.equal(s.change(c,1,-2).length,0);assert.deepEqual(s.totals([]),{count:0,subtotal:0});});
+test("invalid entries and quantity cap",()=>{assert.deepEqual(s.normalize([{id:1,qty:100},{id:999,qty:3},{id:2,qty:-1}]),[{id:1,qty:99}]);assert.deepEqual(s.normalize(null),[]);});
